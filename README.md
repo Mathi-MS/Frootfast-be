@@ -27,9 +27,6 @@ MONGO_URL=mongodb://127.0.0.1:27017/frootfast
 ```bash
 npm run setup
 ```
-This creates superadmin with:
-- Email: `superadmin@frootfast.com`
-- Password: `SuperAdmin@123`
 
 4. **Start Server**
 ```bash
@@ -98,6 +95,17 @@ npm run dev
 - **DELETE** `/api/user/:id`
 - **Auth:** Required
 
+#### Change Password
+- **PUT** `/api/change-password`
+- **Auth:** Required
+- **Body:**
+```json
+{
+    "currentPassword": "current_password_here",
+    "newPassword": "new_password_here"
+}
+```
+
 ### Outlet Management
 
 #### Create Outlet
@@ -152,6 +160,101 @@ npm run dev
 #### Get All Events
 - **GET** `/api/event`
 - **Auth:** Required
+
+### Contact Us
+
+#### Submit Contact Message (Public)
+- **POST** `/api/contact`
+- **Auth:** Not Required
+- **Body:**
+```json
+{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "number": "9876543210",
+    "message": "I need help with my order"
+}
+```
+
+#### Get All Contact Messages (SuperAdmin Only)
+- **GET** `/api/contact`
+- **Auth:** Required (SuperAdmin)
+
+### Reviews
+
+#### Submit Review (Public)
+- **POST** `/api/review`
+- **Auth:** Not Required
+- **Body:**
+```json
+{
+    "name": "John Doe",
+    "number": "9876543210",
+    "rating": 5,
+    "reviewText": "Excellent service and quality!"
+}
+```
+
+#### Get All Reviews (SuperAdmin Only)
+- **GET** `/api/review`
+- **Auth:** Required (SuperAdmin)
+
+### Finance Management (SuperAdmin Only)
+
+#### Create Finance Record
+- **POST** `/api/finance`
+- **Auth:** Required (SuperAdmin)
+- **Body:**
+```json
+{
+    "name": "Office Supplies",
+    "amount": 1500.50,
+    "spendBy": "John Admin",
+    "description": "Monthly office supplies purchase"
+}
+```
+
+#### Get All Finance Records
+- **GET** `/api/finance`
+- **Auth:** Required (SuperAdmin)
+
+#### Get Finance Record by ID
+- **GET** `/api/finance/:id`
+- **Auth:** Required (SuperAdmin)
+
+#### Update Finance Record
+- **PUT** `/api/finance/:id`
+- **Auth:** Required (SuperAdmin)
+- **Body:** Same as create
+
+#### Delete Finance Record
+- **DELETE** `/api/finance/:id`
+- **Auth:** Required (SuperAdmin)
+
+### Prebook
+
+#### Create Prebook (Public)
+- **POST** `/api/prebook`
+- **Auth:** Not Required
+- **Body:**
+```json
+{
+    "name": "John Doe",
+    "number": "9876543210",
+    "boxType": "Large Box",
+    "date": "2024-01-15",
+    "outletId": "outlet_id_here"
+}
+```
+
+#### Get All Prebooks
+- **GET** `/api/prebook`
+- **Auth:** Required
+
+## API Documentation
+
+Interactive API documentation available at:
+- **Swagger UI**: `http://localhost:5000/api-docs`
 
 ## Authentication
 

@@ -236,3 +236,36 @@ exports.deleteUser = async (req, res) => {
     }
 };
 
+exports.changePassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+        const userId = req.user.id;
+
+        if (!currentPassword || !newPassword) {
+            return res.status(400).json({ error: "Current password and new password are required" });
+        }
+
+        const user = await User.findById(userId);
+        if (!user) {
+            return res.status(404).json({ error: "User not found" });
+        }
+
+        const isMatch = await bcrypt.compare(currentPassword, user.password);
+        if (!isMatch) {
+            return res.status(400).json({ error: "Current password is incorrect" });
+        }
+
+        const hashNewPassword = await bcrypt.hash(newPassword, 10);
+        await User.findByIdAndUpdate(userId, { password: hashNewPassword });
+
+        logger.info(`Password changed for user: ${user.email}`);
+        res.status(200).json({
+            status: true,
+            message: "Password changed successfully"
+        });
+    } catch (error) {
+        logger.error('Change password error:', error.message);
+        res.status(500).json({ error: error.message });
+    }
+};
+
